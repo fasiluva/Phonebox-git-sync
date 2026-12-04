@@ -43,6 +43,7 @@ push() {
         | (if $d.state == "conflicts" then "error" elif $d.state == "dirty" then "warn" else "ok" end) as $sl
         | (if $sl == "error" then "⚠️" elif $sl == "warn" then "✏️" else "✅" end) as $sicon
         | {
+            repo:      w($d.repo;                       "⛁";$d.repo;    null; "ok"),
             branch:    w($d.repo;                 "🌿"; $d.branch;    null; "ok"),
             state:     w("\($d.repo) · estado";   $sicon; $d.state;   null; $sl),
             staged:    w("\($d.repo) · staged";   "📦"; $d.staged;    null; lvl($d.staged; "warn")),

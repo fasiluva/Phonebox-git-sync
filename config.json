@@ -3,6 +3,10 @@
     "key_prefix": "git",
     "request_timeout": 5,
     "widgets": {
+        "repo": {
+            "enabled": true,
+            "key": ""
+        },
         "branch": {
             "enabled": true,
             "key": ""
@@ -20,7 +24,7 @@
             "key": ""
         },
         "untracked": {
-            "enabled": true,
+            "enabled": false,
             "key": ""
         },
         "conflicts": {
