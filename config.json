@@ -1,0 +1,43 @@
+{
+    "phonebox_url": "http://127.0.0.1:8765",
+    "key_prefix": "git",
+    "request_timeout": 5,
+    "widgets": {
+        "branch": {
+            "enabled": true,
+            "key": ""
+        },
+        "state": {
+            "enabled": true,
+            "key": ""
+        },
+        "staged": {
+            "enabled": true,
+            "key": ""
+        },
+        "modified": {
+            "enabled": true,
+            "key": ""
+        },
+        "untracked": {
+            "enabled": true,
+            "key": ""
+        },
+        "conflicts": {
+            "enabled": true,
+            "key": ""
+        },
+        "ahead": {
+            "enabled": true,
+            "key": ""
+        },
+        "behind": {
+            "enabled": true,
+            "key": ""
+        },
+        "commit": {
+            "enabled": true,
+            "key": ""
+        }
+    }
+}
