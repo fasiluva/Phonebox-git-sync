@@ -48,7 +48,7 @@ push() {
             staged:    w("\($d.repo) · staged";   "📦"; $d.staged;    null; lvl($d.staged; "warn")),
             modified:  w("\($d.repo) · modified"; "✏️"; $d.modified;  null; lvl($d.modified; "warn")),
             conflicts: w("\($d.repo) · conflicts"; "⚠️"; $d.conflicts; null; lvl($d.conflicts; "error")),
-            ahead:     w("\($d.repo) · ahead";    "⬆️"; $d.ahead;     null; lvl($d.untracked; "warn")),
+            ahead:     w("\($d.repo) · ahead";    "⬆️"; $d.ahead;     null; lvl($d.ahead; "warn")),
             behind:    w("\($d.repo) · behind";   "⬇️"; $d.behind;    null; lvl($d.behind; "warn")),
             commit:    w("\($d.repo) · commit";   "🔖"; "\($d.commit.subject) (\($d.commit.when))";
                          $d.commit.hash; "ok")
