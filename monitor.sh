@@ -1,11 +1,14 @@
 #!/bin/sh
-# Envia el estado del repo a PhoneBox, un widget "Pushed value" por cada dato.
-# Uso: monitor.sh              -> un envio
-#      monitor.sh --watch [s]  -> envia cada s segundos (default 10)
+# Envia el estado de un repo a PhoneBox, un widget "Pushed value" por cada dato.
+# Todos los repos usan las mismas keys: el ultimo que envia es el que se ve.
+# Uso: monitor.sh [ruta]                 -> un envio (default: repo del directorio actual)
+#      monitor.sh --watch [s] [ruta]     -> envia cada s segundos (default 10)
+#      (--repo <ruta> tambien se acepta, por compatibilidad con hooks viejos)
 #
 # Keys: cada widget usa "<key_prefix>-<nombre>" (ej: git-branch, git-staged),
 # salvo que en config.json le pongas una "key" propia en widgets.<nombre>.key.
 # Con "enabled": false un widget deja de enviarse.
+# La lista "repos" de config.json la usa install-hooks.sh, no este script.
 
 # Colores por nivel (editables)
 C_OK="#30a46c"
@@ -22,9 +25,9 @@ command -v curl >/dev/null || { echo "falta curl" >&2; exit 1; }
 URL=$(jq -r '.phonebox_url' "$CONFIG")
 TIMEOUT=$(jq -r '.request_timeout // 5' "$CONFIG")
 
-# push TTL  (TTL=0: el valor no expira)
+# push TTL REPO  (TTL=0: el valor no expira)
 push() {
-    data=$(sh "$DIR/git.sh" "$DIR/..") || return 1
+    data=$(sh "$DIR/git.sh" "$2") || return 1
 
     # jq genera una linea por widget: "<key>\t<payload json>"
     lines=$(echo "$data" | jq -r --slurpfile cfg "$CONFIG" --argjson ttl "$1" \
@@ -62,19 +65,24 @@ push() {
         | join("\t")')
 
     # un POST por widget, en paralelo
-    echo "$lines" | while IFS=$(printf '\t') read -r key payload; do
-        [ -n "$key" ] || continue
-        curl -sf -m "$TIMEOUT" -X POST "$URL/api/push/$key" \
-            -H "Content-Type: application/json" -d "$payload" >/dev/null \
-            || echo "no se pudo enviar a $URL/api/push/$key" >&2 &
-    done
-    wait
+    echo "$lines" | {
+        while IFS=$(printf '\t') read -r key payload; do
+            [ -n "$key" ] || continue
+            curl -sf -m "$TIMEOUT" -X POST "$URL/api/push/$key" \
+                -H "Content-Type: application/json" -d "$payload" >/dev/null \
+                || echo "no se pudo enviar a $URL/api/push/$key" >&2 &
+        done
+        wait
+    }
 }
 
 case "$1" in
-    "")      push 0 ;;
-    --watch) interval=${2:-10}
+    --watch) shift
+             interval=10
+             case "$1" in ''|*[!0-9]*) ;; *) interval=$1; shift ;; esac
              # ttl = 3 intervalos: si el monitor se corta, los widgets se apagan solos
-             while true; do push $((interval * 3)); sleep "$interval"; done ;;
-    *)       echo "uso: $0 [--watch [segundos]]" >&2; exit 1 ;;
+             while true; do push $((interval * 3)) "${1:-.}"; sleep "$interval"; done ;;
+    --repo)  push 0 "${2:-.}" ;;
+    -*)      echo "uso: $0 [ruta] | --watch [segundos] [ruta]" >&2; exit 1 ;;
+    *)       push 0 "${1:-.}" ;;
 esac

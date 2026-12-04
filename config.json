@@ -2,6 +2,10 @@
     "phonebox_url": "http://127.0.0.1:8765",
     "key_prefix": "git",
     "request_timeout": 5,
+    "repos": [
+        "/run/media/fasiluva/Facultad/Github/compilador",
+        "/run/media/fasiluva/Facultad/Github/Nachos-Grupo"
+    ],
     "widgets": {
         "repo": {
             "enabled": true,
