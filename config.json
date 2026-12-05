@@ -6,6 +6,18 @@
         "/run/media/fasiluva/Facultad/Github/compilador",
         "/run/media/fasiluva/Facultad/Github/Nachos-Grupo"
     ],
+    "watch_exclude": [
+        "node_modules",
+        "dist",
+        "build",
+        "target",
+        "__pycache__",
+        ".venv",
+        "venv",
+        ".next",
+        ".cache",
+        "coverage"
+    ],
     "widgets": {
         "repo": {
             "enabled": true,

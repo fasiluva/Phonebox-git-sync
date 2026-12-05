@@ -1,5 +1,5 @@
 #!/bin/sh
-# Instala hooks de git (post-commit, post-checkout, post-merge) en los repos de
+# Instala hooks de git (post-commit, post-checkout, post-merge, post-rewrite) en los repos de
 # config.json ("repos"). Cada hook llama a monitor.sh, que se ejecuta desde donde
 # esta ESTA carpeta: no hay que copiar nada a los repos.
 # Uso: sh install-hooks.sh                -> todos los repos de config.json
@@ -32,7 +32,7 @@ install_repo() {
     case "$hooks" in /*) ;; *) hooks="$repo/$hooks" ;; esac
     mkdir -p "$hooks"
 
-    for hook in post-commit post-checkout post-merge; do
+    for hook in post-commit post-checkout post-merge post-rewrite; do
         f="$hooks/$hook"
         [ -f "$f" ] || printf '#!/bin/sh\n' > "$f"
         grep -qF "$MONITOR" "$f" ||
